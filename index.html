@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кыргызстандын аба ырайы 🇰🇬</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Аба ырайынын анимациялары -->
+    <div class="weather-effects" id="weatherEffects"></div>
+
+    <header class="hero">
+        <div class="hero-small">KYRGYZSTAN WEATHER 🇰🇬</div>
+        <h1>Кыргызстандын аба ырайы</h1>
+        <p>Өз аймагыңдагы аба ырайын билип ал!</p>
+    </header>
+
+    <main class="main-container">
+
+        <!-- Шаар издөө -->
+        <section class="search-card">
+            <h2>📍 Шаарды издөө</h2>
+
+            <div class="search-line">
+                <input
+                    type="text"
+                    id="cityInput"
+                    placeholder="Мисалы: Бишкек, Ош, Каракол..."
+                >
+                <button type="button" id="searchBtn">Издөө</button>
+            </div>
+
+            <p id="searchMessage" class="message"></p>
+        </section>
+
+        <!-- Облустар жана райондор -->
+        <section class="selection-grid">
+
+            <div class="panel">
+                <h2>🇰🇬 7 облус</h2>
+                <div id="regions" class="button-list">
+                    <p class="empty-text">Облустар жүктөлүүдө...</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>Райондор жана шаарлар</h2>
+                <div id="districts" class="button-list">
+                    <p class="empty-text">Адегенде облус тандаңыз</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Айылдар -->
+        <section class="panel village-panel">
+            <h2>Айылдар</h2>
+            <div id="villages" class="button-list">
+                <p class="empty-text">Адегенде район тандаңыз</p>
+            </div>
+        </section>
+
+        <!-- Аба ырайынын негизги бөлүгү -->
+        <section class="weather-screen">
+
+            <div class="weather-top">
+
+                <div class="weather-left">
+                    <p class="weather-location">
+                        📍 <span id="place">Бишкек</span>
+                    </p>
+
+                    <div class="current-weather">
+                        <span class="weather-icon" id="weatherIcon">🌤️</span>
+                        <span class="temperature" id="temperature">--°</span>
+                        <span class="degree-label">°C</span>
+                    </div>
+
+                    <p class="weather-description" id="description">
+                        Аба ырайы жүктөлүүдө...
+                    </p>
+
+                    <div class="weather-info">
+                        Жаан ыктымалдыгы:
+                        <span id="rainChance">--%</span>
+                    </div>
+
+                    <div class="weather-info">
+                        Нымдуулук:
+                        <span id="humidity">--%</span>
+                    </div>
+
+                    <div class="weather-info">
+                        Шамал:
+                        <span id="wind">-- км/саат</span>
+                    </div>
+                </div>
+
+                <div class="weather-right">
+                    <h2>Аба ырайы</h2>
+                    <p id="weatherDay">Бүгүн</p>
+                    <p id="weatherSummary">Маалымат жүктөлүүдө...</p>
+                </div>
+
+            </div>
+
+            <!-- Кийим боюнча кеңеш -->
+            <div class="advice-box">
+                <h3>💡 Кийим боюнча кеңеш</h3>
+                <p id="advice">Аба ырайы боюнча кеңеш жүктөлүүдө...</p>
+            </div>
+
+            <!-- 24 сааттык график -->
+            <section class="hourly-section">
+                <h3>Температура</h3>
+                <p class="section-description">
+                    Жакынкы 24 сааттын температурасы
+                </p>
+
+                <div class="hourly-chart">
+                    <canvas id="temperatureChart"></canvas>
+                </div>
+            </section>
+
+            <!-- 8 күндүк аба ырайы -->
+            <section class="daily-section">
+                <h3>Алдыдагы күндөр</h3>
+                <p class="section-description">
+                    Күнүмдүк аба ырайы
+                </p>
+
+                <div id="dailyForecast" class="daily-list">
+                    <p>Маалымат жүктөлүүдө...</p>
+                </div>
+            </section>
+
+            <p id="status" class="status">
+                Облусту же шаарды тандаңыз
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Кыргызстандын аба ырайы 🇰🇬</p>
+    </footer>
+
+    <!-- Chart.js бир гана жолу кошулат -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Өзүңдүн JavaScript файлың -->
+    <script src="script.js"></script>
+
+</body>
+</html>

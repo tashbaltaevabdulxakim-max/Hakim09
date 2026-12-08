@@ -1,0 +1,532 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Nunito", Arial, sans-serif;
+    background: #202124;
+    color: #e8eaed;
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: background 1.2s ease;
+}
+
+.hero {
+    text-align: center;
+    padding: 35px 15px;
+    background: #202124;
+    border-bottom: 1px solid #3c4043;
+    animation: appear 0.8s ease;
+}
+
+.hero-small {
+    color: #8ab4f8;
+    font-weight: 900;
+    letter-spacing: 4px;
+    margin-bottom: 12px;
+}
+
+.hero h1 {
+    font-size: clamp(27px, 4vw, 42px);
+    margin-bottom: 8px;
+}
+
+.hero p {
+    color: #bdc1c6;
+}
+
+.main-container {
+    width: 94%;
+    max-width: 1100px;
+    margin: 25px auto;
+    position: relative;
+    z-index: 2;
+}
+
+.search-card,
+.panel {
+    background: #292a2d;
+    border: 1px solid #3c4043;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 18px;
+    animation: appear 0.7s ease;
+}
+
+.search-card {
+    text-align: center;
+}
+
+.search-card h2,
+.panel h2 {
+    margin-bottom: 15px;
+    font-size: 20px;
+}
+
+.search-line {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    max-width: 650px;
+    margin: auto;
+}
+
+.search-line input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid #5f6368;
+    border-radius: 10px;
+    background: #202124;
+    color: white;
+    font-size: 16px;
+    outline: none;
+}
+
+.search-line input:focus {
+    border-color: #8ab4f8;
+}
+
+.search-line button {
+    padding: 13px 24px;
+    border: none;
+    border-radius: 10px;
+    color: #202124;
+    background: #8ab4f8;
+    font-weight: 900;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.search-line button:hover {
+    transform: translateY(-3px);
+    background: #aecbfa;
+}
+
+.message {
+    min-height: 22px;
+    margin-top: 12px;
+    color: #f28b82;
+}
+
+.selection-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.button-list {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.button-list button {
+    padding: 10px 15px;
+    border: 1px solid #5f6368;
+    border-radius: 10px;
+    background: #303134;
+    color: #e8eaed;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.button-list button:hover,
+.button-list button.active {
+    background: #8ab4f8;
+    color: #202124;
+    border-color: #8ab4f8;
+    transform: translateY(-2px);
+}
+
+.empty-text {
+    color: #9aa0a6;
+    padding: 8px;
+}
+
+.village-panel {
+    text-align: center;
+}
+
+/* Аба ырайынын негизги бөлүгү */
+
+.weather-screen {
+    position: relative;
+    overflow: hidden;
+    padding: 28px;
+    margin: 25px 0;
+    background: rgba(32, 33, 36, 0.96);
+    border: 1px solid #3c4043;
+    border-radius: 18px;
+    box-shadow: 0 12px 35px rgba(0,0,0,.2);
+    animation: appear 0.8s ease;
+}
+
+.weather-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    padding-bottom: 18px;
+}
+
+.weather-location {
+    color: #bdc1c6;
+    font-size: 17px;
+    margin-bottom: 17px;
+    font-weight: 800;
+}
+
+.current-weather {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.weather-screen .weather-icon {
+    font-size: 68px;
+    animation: floatIcon 3s ease-in-out infinite;
+}
+
+.weather-screen .temperature {
+    color: #f1f3f4;
+    font-size: 65px;
+    font-weight: 400;
+}
+
+.degree-label {
+    color: #bdc1c6;
+    font-size: 19px;
+    align-self: flex-start;
+    margin-top: 13px;
+}
+
+.weather-description {
+    color: #bdc1c6;
+    margin: 8px 0 12px;
+    font-size: 16px;
+}
+
+.weather-info {
+    color: #bdc1c6;
+    font-size: 14px;
+    margin-top: 6px;
+}
+
+.weather-right {
+    text-align: right;
+    color: #bdc1c6;
+}
+
+.weather-right h2 {
+    color: #f1f3f4;
+    font-size: 27px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.weather-right p {
+    margin-top: 6px;
+}
+
+/* Кеңеш */
+
+.advice-box {
+    padding: 15px 18px;
+    margin: 10px 0 25px;
+    border: 1px solid #5f6368;
+    border-radius: 12px;
+    background: #292a2d;
+    animation: appear 0.5s ease;
+}
+
+.advice-box h3 {
+    color: #fbbc04;
+    font-size: 17px;
+    margin-bottom: 7px;
+}
+
+.advice-box p {
+    color: #e8eaed;
+    line-height: 1.6;
+}
+
+/* График */
+
+.hourly-section,
+.daily-section {
+    margin-top: 25px;
+}
+
+.hourly-section h3,
+.daily-section h3 {
+    font-size: 19px;
+    margin-bottom: 7px;
+}
+
+.section-description {
+    color: #9aa0a6;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.hourly-chart {
+    width: 100%;
+    height: 230px;
+    position: relative;
+    margin: 10px 0 25px;
+}
+
+/* Күндөр */
+
+.daily-list {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(75px, 1fr));
+    gap: 7px;
+    overflow-x: auto;
+    padding: 8px 0 16px;
+}
+
+.day-item {
+    min-width: 75px;
+    padding: 12px 7px;
+    text-align: center;
+    border-radius: 13px;
+    background: #292a2d;
+    transition: 0.3s;
+    animation: dayAppear 0.6s ease both;
+}
+
+.day-item:hover {
+    background: #3c4043;
+    transform: translateY(-4px);
+}
+
+.day-item.today {
+    background: #303134;
+    border: 1px solid #5f6368;
+}
+
+.day-name {
+    color: #e8eaed;
+    font-size: 14px;
+    font-weight: 900;
+    margin-bottom: 12px;
+}
+
+.day-icon {
+    font-size: 31px;
+    margin-bottom: 10px;
+}
+
+.day-max {
+    color: #f1f3f4;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.day-min {
+    color: #9aa0a6;
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+.status {
+    color: #8ab4f8;
+    border-top: 1px solid #3c4043;
+    padding-top: 15px;
+    margin-top: 20px;
+    text-align: center;
+}
+
+/* Footer */
+
+footer {
+    background: #17181a;
+    color: #9aa0a6;
+    text-align: center;
+    padding: 22px;
+    margin-top: 25px;
+}
+
+/* Аба ырайы өзгөргөндөгү фон */
+
+body.weather-sunny {
+    background: linear-gradient(135deg, #695a2d, #303d4a, #202124);
+}
+
+body.weather-partly {
+    background: linear-gradient(135deg, #354b60, #303b46, #202124);
+}
+
+body.weather-cloudy {
+    background: linear-gradient(135deg, #46515d, #30343a, #202124);
+}
+
+body.weather-rainy {
+    background: linear-gradient(135deg, #243c50, #29343e, #202124);
+}
+
+body.weather-snowy {
+    background: linear-gradient(135deg, #526b7d, #303c47, #202124);
+}
+
+body.weather-storm {
+    background: linear-gradient(135deg, #171d2c, #303746, #202124);
+}
+
+/* Анимация катмарлары */
+
+.weather-effects {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.weather-effects .particle {
+    position: absolute;
+    top: -30px;
+    color: white;
+    user-select: none;
+    animation: particleFall linear infinite;
+    text-shadow: 0 0 8px rgba(255,255,255,.6);
+}
+
+.weather-effects .sun-decoration {
+    position: absolute;
+    top: 30px;
+    right: 8%;
+    font-size: 75px;
+    animation: sunPulse 4s ease-in-out infinite;
+}
+
+.weather-effects .cloud-decoration {
+    position: absolute;
+    top: 12%;
+    left: -120px;
+    font-size: 65px;
+    opacity: .55;
+    animation: cloudTravel 24s linear infinite;
+}
+
+/* Анимациялар */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes floatIcon {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+@keyframes dayAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes particleFall {
+    from {
+        transform: translateY(-30px) translateX(0);
+    }
+    to {
+        transform: translateY(110vh) translateX(35px);
+    }
+}
+
+@keyframes sunPulse {
+    0%, 100% {
+        transform: scale(1);
+        filter: brightness(1);
+    }
+    50% {
+        transform: scale(1.12);
+        filter: brightness(1.35);
+    }
+}
+
+@keyframes cloudTravel {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(120vw);
+    }
+}
+
+/* Телефонго ылайыкташтыруу */
+
+@media (max-width: 750px) {
+    .selection-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .weather-top {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .weather-right {
+        text-align: left;
+    }
+
+    .daily-list {
+        grid-template-columns: repeat(8, 80px);
+    }
+}
+
+@media (max-width: 500px) {
+    .main-container {
+        width: 96%;
+    }
+
+    .search-line {
+        flex-direction: column;
+    }
+
+    .search-line button {
+        width: 100%;
+    }
+
+    .weather-screen {
+        padding: 17px;
+    }
+
+    .weather-screen .temperature {
+        font-size: 52px;
+    }
+
+    .weather-screen .weather-icon {
+        font-size: 55px;
+    }
+
+    .hourly-chart {
+        height: 190px;
+    }
+}
